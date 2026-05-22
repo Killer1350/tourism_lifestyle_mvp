@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VibeRoute | Smart City Discovery</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="VibeRoute home">
+        <span class="brand-mark">VR</span>
+        <span>VibeRoute</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#discover">Discover</a>
+        <a href="#planner">Planner</a>
+        <a href="#partners">Partners</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-media" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Smart tourism and lifestyle discovery</p>
+          <h1>Find the best places in Abuja without jumping across five apps.</h1>
+          <p class="hero-copy">
+            Explore food, nightlife, sightseeing, shopping, and weekend escapes with budget-aware recommendations,
+            crowd signals, safety notes, and route-ready plans.
+          </p>
+          <form class="search-panel" id="trip-form">
+            <label>
+              <span>City</span>
+              <select id="city">
+                <option value="Abuja">Abuja</option>
+                <option value="Lagos">Lagos preview</option>
+                <option value="Accra">Accra preview</option>
+              </select>
+            </label>
+            <label>
+              <span>Budget</span>
+              <select id="budget">
+                <option value="25000">Up to ₦25k</option>
+                <option value="50000" selected>Up to ₦50k</option>
+                <option value="100000">Up to ₦100k</option>
+              </select>
+            </label>
+            <label>
+              <span>Vibe</span>
+              <select id="vibe">
+                <option value="weekend">Fun weekend</option>
+                <option value="date">Date night</option>
+                <option value="family">Family day</option>
+                <option value="culture">Culture trip</option>
+              </select>
+            </label>
+            <button type="submit">Plan trip</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="stats-strip" aria-label="Platform stats">
+        <article>
+          <strong>80+</strong>
+          <span>curated places</span>
+        </article>
+        <article>
+          <strong>6</strong>
+          <span>lifestyle categories</span>
+        </article>
+        <article>
+          <strong>4.7</strong>
+          <span>average place score</span>
+        </article>
+        <article>
+          <strong>Live</strong>
+          <span>budget planner demo</span>
+        </article>
+      </section>
+
+      <section class="app-shell" id="discover">
+        <aside class="filter-panel" aria-label="Discovery filters">
+          <div>
+            <p class="section-kicker">Discover</p>
+            <h2>Top places near your vibe</h2>
+          </div>
+          <div class="category-grid" id="category-filter" role="group" aria-label="Place categories">
+            <button class="category active" type="button" data-category="all">All</button>
+            <button class="category" type="button" data-category="food">Food</button>
+            <button class="category" type="button" data-category="nightlife">Nightlife</button>
+            <button class="category" type="button" data-category="sightseeing">Sightseeing</button>
+            <button class="category" type="button" data-category="shopping">Shopping</button>
+            <button class="category" type="button" data-category="vacation">Vacation</button>
+          </div>
+          <label class="range-control">
+            <span>Max spend per stop</span>
+            <strong id="range-value">₦40k</strong>
+            <input id="price-range" type="range" min="10000" max="80000" step="5000" value="40000" />
+          </label>
+          <div class="trust-box">
+            <span>Safety-first signals</span>
+            <p>Recommendations weigh public ratings, area familiarity, crowd comfort, opening time, and estimated movement cost.</p>
+          </div>
+        </aside>
+
+        <section class="results-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Abuja MVP</p>
+              <h2>Recommended now</h2>
+            </div>
+            <span id="result-count">6 places</span>
+          </div>
+          <div class="place-list" id="place-list" aria-live="polite"></div>
+        </section>
+
+        <section class="map-panel" aria-label="Map preview">
+          <div class="map-top">
+            <div>
+              <p class="section-kicker">Map view</p>
+              <h2>Central Abuja route</h2>
+            </div>
+            <span>Live demo</span>
+          </div>
+          <div class="map-canvas" id="map-canvas">
+            <span class="route-line"></span>
+          </div>
+        </section>
+      </section>
+
+      <section class="planner" id="planner">
+        <div class="planner-copy">
+          <p class="section-kicker">AI planner</p>
+          <h2>Turn a budget and mood into a practical city plan.</h2>
+          <p>
+            The MVP demonstrates the core experience: users describe what they want, then get a time-based plan with
+            cost estimates, movement suggestions, and places matched to the selected vibe.
+          </p>
+        </div>
+        <div class="itinerary-card" id="itinerary-card">
+          <div class="itinerary-head">
+            <span>Generated itinerary</span>
+            <strong id="plan-title">Fun weekend in Abuja</strong>
+          </div>
+          <ol id="itinerary-list"></ol>
+        </div>
+      </section>
+
+      <section class="partner-band" id="partners">
+        <div>
+          <p class="section-kicker">Business model</p>
+          <h2>Built for users first, ready for local partnerships.</h2>
+        </div>
+        <div class="partner-grid">
+          <article>
+            <span>01</span>
+            <h3>Featured listings</h3>
+            <p>Restaurants, lounges, tours, and resorts can promote verified offers.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Bookings</h3>
+            <p>Add reservations, tickets, rooms, events, and transport commissions.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Premium planning</h3>
+            <p>Charge power users for advanced itineraries, group plans, and concierge help.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
